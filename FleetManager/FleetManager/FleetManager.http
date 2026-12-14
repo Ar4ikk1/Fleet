@@ -1,0 +1,6 @@
+@FleetManager_HostAddress = http://localhost:5043
+
+GET {{FleetManager_HostAddress}}/weatherforecast/
+Accept: application/json
+
+###

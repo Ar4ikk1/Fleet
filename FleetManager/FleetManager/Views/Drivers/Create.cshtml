@@ -1,0 +1,41 @@
+﻿@model Driver
+@{
+    ViewData["Title"] = "Новий водій";
+}
+
+<h1 class="h3 mb-3">Новий водій</h1>
+
+<form asp-action="Create" method="post" class="card card-body" style="max-width: 560px;">
+    <input type="hidden" asp-for="FleetId" />
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3" id="validation-summary"></div>
+
+    <div class="mb-3">
+        <label asp-for="FullName" class="form-label"></label>
+        <input asp-for="FullName" class="form-control" />
+        <span asp-validation-for="FullName" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="LicenseNumber" class="form-label"></label>
+        <input asp-for="LicenseNumber" class="form-control" />
+        <span asp-validation-for="LicenseNumber" class="text-danger"></span>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="LicenseCategory" class="form-label"></label>
+            <select asp-for="LicenseCategory" asp-items="Html.GetEnumSelectList<LicenseCategory>()" class="form-select"></select>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label asp-for="LicenseExpiry" class="form-label"></label>
+            <input asp-for="LicenseExpiry" class="form-control" />
+            <span asp-validation-for="LicenseExpiry" class="text-danger"></span>
+        </div>
+    </div>
+    <div>
+        <button type="submit" class="btn btn-primary" id="btn-save">Зберегти</button>
+        <a class="btn btn-secondary" asp-action="Index" asp-route-fleetId="@Model.FleetId">Скасувати</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

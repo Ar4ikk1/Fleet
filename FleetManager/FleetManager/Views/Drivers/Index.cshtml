@@ -1,0 +1,92 @@
+﻿@model List<Driver>
+@{
+    var fleet = (Fleet)ViewBag.Fleet;
+    var vehicles = (List<Vehicle>)ViewBag.Vehicles;
+    var activeVehicles = vehicles.Where(v => v.Status == VehicleStatus.Active).ToList();
+    ViewData["Title"] = "Водії — " + fleet.Name;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Водії автопарку «@fleet.Name»</h1>
+    <div>
+        <a class="btn btn-outline-warning" asp-action="ExpiringLicenses" asp-route-fleetId="@fleet.Id">Посвідчення, що спливають</a>
+        <a class="btn btn-primary" id="btn-create-driver" asp-action="Create" asp-route-fleetId="@fleet.Id">Додати водія</a>
+    </div>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info" id="empty-message">В автопарку ще немає водіїв.</div>
+}
+else
+{
+    <table class="table table-striped bg-white align-middle" id="drivers-table">
+        <thead>
+            <tr>
+                <th>ПІБ</th>
+                <th>Посвідчення</th>
+                <th>Кат.</th>
+                <th>Дійсне до</th>
+                <th>Закріплене авто</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var d in Model)
+            {
+                var assigned = vehicles.FirstOrDefault(v => v.Id == d.VehicleId);
+                <tr>
+                    <td class="driver-name">@d.FullName</td>
+                    <td>@d.LicenseNumber</td>
+                    <td>@d.LicenseCategory</td>
+                    <td>@d.LicenseExpiry.ToString("dd.MM.yyyy")</td>
+                    <td class="driver-vehicle">
+                        @if (assigned is not null)
+                        {
+                            @($"{assigned.Brand} {assigned.Model} ({assigned.PlateNumber})")
+                        }
+                        else
+                        {
+                            <span class="text-muted">—</span>
+                        }
+                    </td>
+                    <td>
+                        <div class="actions-row">
+                            @if (assigned is null)
+                            {
+                                <form asp-action="Assign" method="post">
+                                    <input type="hidden" name="driverId" value="@d.Id" />
+                                    <input type="hidden" name="fleetId" value="@fleet.Id" />
+                                    <select name="vehicleId" class="form-select form-select-sm select-vehicle">
+                                        @foreach (var v in activeVehicles)
+                                        {
+                                            <option value="@v.Id">@v.PlateNumber (@v.Category)</option>
+                                        }
+                                    </select>
+                                    <button type="submit" class="btn btn-sm btn-outline-primary btn-assign" disabled="@(activeVehicles.Count == 0)">Закріпити</button>
+                                </form>
+                                <a class="btn btn-sm btn-outline-secondary btn-edit-driver" asp-action="Edit" asp-route-id="@d.Id">Редагувати</a>
+                                <form asp-action="Delete" method="post">
+                                    <input type="hidden" name="id" value="@d.Id" />
+                                    <input type="hidden" name="fleetId" value="@fleet.Id" />
+                                    <button type="submit" class="btn btn-sm btn-outline-danger btn-delete-driver">Видалити</button>
+                                </form>
+                            }
+                            else
+                            {
+                                <a class="btn btn-sm btn-outline-secondary btn-edit-driver" asp-action="Edit" asp-route-id="@d.Id">Редагувати</a>
+                                <form asp-action="Unassign" method="post">
+                                    <input type="hidden" name="driverId" value="@d.Id" />
+                                    <input type="hidden" name="fleetId" value="@fleet.Id" />
+                                    <button type="submit" class="btn btn-sm btn-outline-secondary btn-unassign">Відкріпити</button>
+                                </form>
+                            }
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<a class="btn btn-secondary" asp-controller="Fleets" asp-action="Details" asp-route-id="@fleet.Id">До автопарку</a>

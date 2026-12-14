@@ -1,0 +1,65 @@
+﻿@model Fleet
+@{
+    ViewData["Title"] = Model.Name;
+    var stats = (FleetStatistics)ViewBag.Stats;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h3 mb-0" id="fleet-title">@Model.Name</h1>
+        <div class="text-muted">@Model.City, максимум авто: @Model.MaxVehicles</div>
+    </div>
+    <div>
+        <a class="btn btn-outline-primary" asp-controller="Vehicles" asp-action="Index" asp-route-fleetId="@Model.Id">Авто</a>
+        <a class="btn btn-outline-primary" asp-controller="Drivers" asp-action="Index" asp-route-fleetId="@Model.Id">Водії</a>
+        <a class="btn btn-outline-warning" asp-controller="Vehicles" asp-action="ServiceDue" asp-route-fleetId="@Model.Id">Потребують ТО</a>
+        <a class="btn btn-outline-warning" asp-controller="Drivers" asp-action="ExpiringLicenses" asp-route-fleetId="@Model.Id">Посвідчення, що спливають</a>
+    </div>
+</div>
+
+<div class="row g-3 mb-4">
+    <div class="col-md-3">
+        <div class="card stat-card"><div class="card-body">
+            <div class="text-muted">Усього авто</div>
+            <div class="stat-value" id="stat-total">@stats.TotalVehicles</div>
+        </div></div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card"><div class="card-body">
+            <div class="text-muted">Активні</div>
+            <div class="stat-value" id="stat-active">@stats.ActiveVehicles</div>
+        </div></div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card"><div class="card-body">
+            <div class="text-muted">На обслуговуванні</div>
+            <div class="stat-value" id="stat-maintenance">@stats.InMaintenanceVehicles</div>
+        </div></div>
+    </div>
+    <div class="col-md-3">
+        <div class="card stat-card"><div class="card-body">
+            <div class="text-muted">Потребують ТО</div>
+            <div class="stat-value" id="stat-service-due">@stats.VehiclesNeedingService</div>
+        </div></div>
+    </div>
+    <div class="col-md-4">
+        <div class="card stat-card"><div class="card-body">
+            <div class="text-muted">Середній пробіг, км</div>
+            <div class="stat-value" id="stat-avg-mileage">@stats.AverageMileage</div>
+        </div></div>
+    </div>
+    <div class="col-md-4">
+        <div class="card stat-card"><div class="card-body">
+            <div class="text-muted">Вільних місць</div>
+            <div class="stat-value" id="stat-free-slots">@stats.FreeSlots</div>
+        </div></div>
+    </div>
+    <div class="col-md-4">
+        <div class="card stat-card"><div class="card-body">
+            <div class="text-muted">Водіїв без авто</div>
+            <div class="stat-value" id="stat-free-drivers">@stats.DriversWithoutVehicle</div>
+        </div></div>
+    </div>
+</div>
+
+<a class="btn btn-secondary" asp-action="Index">До списку автопарків</a>

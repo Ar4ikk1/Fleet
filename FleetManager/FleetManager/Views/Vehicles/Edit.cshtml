@@ -1,0 +1,45 @@
+﻿@model Vehicle
+@{
+    ViewData["Title"] = "Редагування авто";
+}
+
+<h1 class="h3 mb-3">Редагування авто</h1>
+
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post" class="card card-body" style="max-width: 640px;">
+    <input type="hidden" asp-for="Id" />
+    <input type="hidden" asp-for="FleetId" />
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3" id="validation-summary"></div>
+
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="Brand" class="form-label"></label>
+            <input asp-for="Brand" class="form-control" />
+            <span asp-validation-for="Brand" class="text-danger"></span>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label asp-for="Model" class="form-label"></label>
+            <input asp-for="Model" class="form-control" />
+            <span asp-validation-for="Model" class="text-danger"></span>
+        </div>
+    </div>
+    <div class="row">
+        <div class="col-md-6 mb-3">
+            <label asp-for="PlateNumber" class="form-label"></label>
+            <input asp-for="PlateNumber" class="form-control" />
+            <span asp-validation-for="PlateNumber" class="text-danger"></span>
+        </div>
+        <div class="col-md-6 mb-3">
+            <label asp-for="Year" class="form-label"></label>
+            <input asp-for="Year" type="number" class="form-control" />
+            <span asp-validation-for="Year" class="text-danger"></span>
+        </div>
+    </div>
+    <div>
+        <button type="submit" class="btn btn-primary" id="btn-save">Зберегти</button>
+        <a class="btn btn-secondary" asp-action="Index" asp-route-fleetId="@Model.FleetId">Скасувати</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

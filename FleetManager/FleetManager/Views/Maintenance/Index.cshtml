@@ -1,0 +1,98 @@
+﻿@model List<MaintenanceRecord>
+@{
+    var vehicle = (Vehicle)ViewBag.Vehicle;
+    var openRecord = Model.FirstOrDefault(m => !m.IsCompleted);
+    ViewData["Title"] = "ТО — " + vehicle.PlateNumber;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h3 mb-0">ТО: @vehicle.Brand @vehicle.Model (@vehicle.PlateNumber)</h1>
+        <div class="text-muted">
+            Статус: <span id="vehicle-status">@Html.DisplayFor(_ => vehicle.Status)</span>,
+            пробіг: @vehicle.Mileage км, останнє ТО на @vehicle.LastServiceMileage км
+        </div>
+    </div>
+    <a class="btn btn-primary" id="btn-schedule" asp-action="Schedule" asp-route-vehicleId="@vehicle.Id">Запланувати ТО</a>
+</div>
+
+@if (openRecord is not null)
+{
+    <div class="card complete-card mb-4" id="complete-card">
+        <div class="card-body">
+            <h2 class="h5 mb-1">Завершення ТО: @openRecord.Description</h2>
+            <p class="text-muted mb-3">
+                Запланована дата: @openRecord.ScheduledDate.ToString("dd.MM.yyyy").
+                Заповніть дані, коли обслуговування виконано.
+            </p>
+
+            <form asp-action="Complete" method="post">
+                <input type="hidden" name="id" value="@openRecord.Id" />
+                <input type="hidden" name="vehicleId" value="@vehicle.Id" />
+
+                <div class="row">
+                    <div class="col-md-6 mb-3">
+                        <label for="service-cost" class="form-label">Фактична вартість ТО</label>
+                        <input type="number" id="service-cost" name="cost" step="0.01"
+                               value="@openRecord.Cost.ToString("0.00")" class="form-control" />
+                        <div class="form-text">
+                            Підсумкова сума за рахунком сервісу. Спочатку підставлена планова вартість.
+                        </div>
+                    </div>
+                    <div class="col-md-6 mb-3">
+                        <div class="form-label">Пробіг на момент ТО</div>
+                        <div class="form-control-plaintext fs-5" id="mileage-at-service">@vehicle.Mileage км</div>
+                        <div class="form-text" id="mileage-hint">
+                            Фіксується автоматично: береться поточний пробіг авто.
+                            Від нього рахуватиметься наступний інтервал ТО (кожні @Rules.ServiceIntervalKm км).
+                        </div>
+                    </div>
+                </div>
+
+                <button type="submit" class="btn btn-success btn-complete">Завершити ТО</button>
+            </form>
+        </div>
+    </div>
+}
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info" id="empty-message">Записів про ТО ще немає.</div>
+}
+else
+{
+    <table class="table table-striped bg-white align-middle" id="maintenance-table">
+        <thead>
+            <tr>
+                <th>Дата</th>
+                <th>Опис</th>
+                <th>Вартість</th>
+                <th>Пробіг на момент ТО, км</th>
+                <th>Стан</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var m in Model)
+            {
+                <tr>
+                    <td>@m.ScheduledDate.ToString("dd.MM.yyyy")</td>
+                    <td>@m.Description</td>
+                    <td>@m.Cost.ToString("0.00")</td>
+                    <td>@(m.MileageAtService?.ToString() ?? "—")</td>
+                    <td>
+                        @if (m.IsCompleted)
+                        {
+                            <span class="badge bg-success">Завершено</span>
+                        }
+                        else
+                        {
+                            <span class="badge bg-warning text-dark">Очікує завершення</span>
+                        }
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<a class="btn btn-secondary" asp-controller="Vehicles" asp-action="Index" asp-route-fleetId="@vehicle.FleetId">До списку авто</a>

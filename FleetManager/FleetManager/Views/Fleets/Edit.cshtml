@@ -1,0 +1,19 @@
+﻿@model Fleet
+@{
+    ViewData["Title"] = "Редагування автопарку";
+}
+
+<h1 class="h3 mb-3">Редагування автопарку</h1>
+
+<form asp-action="Edit" asp-route-id="@Model.Id" method="post" class="card card-body" style="max-width: 560px;">
+    <input type="hidden" asp-for="Id" />
+    <partial name="_FleetForm" />
+    <div>
+        <button type="submit" class="btn btn-primary" id="btn-save">Зберегти</button>
+        <a class="btn btn-secondary" asp-action="Index">Скасувати</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

@@ -1,0 +1,95 @@
+﻿@model List<Vehicle>
+@{
+    var fleet = (Fleet)ViewBag.Fleet;
+    ViewData["Title"] = "Авто — " + fleet.Name;
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <div>
+        <h1 class="h3 mb-0">Авто автопарку «@fleet.Name»</h1>
+        <div class="text-muted">@Model.Count з @fleet.MaxVehicles</div>
+    </div>
+    <div>
+        <a class="btn btn-outline-warning" asp-action="ServiceDue" asp-route-fleetId="@fleet.Id">Потребують ТО</a>
+        <a class="btn btn-primary" id="btn-create-vehicle" asp-action="Create" asp-route-fleetId="@fleet.Id">Додати авто</a>
+    </div>
+</div>
+
+<div class="alert alert-light border" id="mileage-help">
+    Щоб змінити пробіг, введіть нове значення в полі біля авто й натисніть «Оновити». Пробіг можна лише
+    збільшувати. Жовтий бейдж «Потрібне ТО» з'являється, коли від останнього обслуговування пройдено
+    щонайменше @Rules.ServiceIntervalKm км.
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info" id="empty-message">В автопарку ще немає авто.</div>
+}
+else
+{
+    <table class="table table-striped bg-white align-middle" id="vehicles-table">
+        <thead>
+            <tr>
+                <th>Номер</th>
+                <th>Авто</th>
+                <th>Рік</th>
+                <th>Кат.</th>
+                <th>Пробіг, км</th>
+                <th>Статус</th>
+                <th></th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var v in Model)
+            {
+                <tr>
+                    <td class="plate">@v.PlateNumber</td>
+                    <td>@v.Brand @v.Model</td>
+                    <td>@v.Year</td>
+                    <td>@v.Category</td>
+                    <td>
+                        @v.Mileage
+                        @if (v.NeedsService)
+                        {
+                            <span class="badge bg-warning text-dark badge-service">Потрібне ТО</span>
+                        }
+                    </td>
+                    <td class="vehicle-status">@Html.DisplayFor(_ => v.Status)</td>
+                    <td>
+                        <div class="actions-row">
+                            @if (v.Status != VehicleStatus.Decommissioned)
+                            {
+                                <form asp-action="UpdateMileage" method="post" class="mileage-form">
+                                    <input type="hidden" name="id" value="@v.Id" />
+                                    <input type="hidden" name="fleetId" value="@fleet.Id" />
+                                    <label for="mileage-@v.Id" class="mileage-label">Введіть новий пробіг автомобіля</label>
+                                    <div class="mileage-row">
+                                        <input type="number" id="mileage-@v.Id" name="mileage" value="@v.Mileage" class="form-control form-control-sm mileage-input" />
+                                        <button type="submit" class="btn btn-sm btn-outline-primary btn-update-mileage">Оновити</button>
+                                    </div>
+                                </form>
+                                <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@v.Id">Редагувати</a>
+                                <a class="btn btn-sm btn-outline-secondary" asp-controller="Maintenance" asp-action="Index" asp-route-vehicleId="@v.Id">ТО</a>
+                                <form asp-action="Decommission" method="post">
+                                    <input type="hidden" name="id" value="@v.Id" />
+                                    <input type="hidden" name="fleetId" value="@fleet.Id" />
+                                    <button type="submit" class="btn btn-sm btn-outline-warning btn-decommission">Списати</button>
+                                </form>
+                            }
+                            else
+                            {
+                                <form asp-action="Delete" method="post">
+                                    <input type="hidden" name="id" value="@v.Id" />
+                                    <input type="hidden" name="fleetId" value="@fleet.Id" />
+                                    <button type="submit" class="btn btn-sm btn-outline-danger btn-delete-vehicle">Видалити</button>
+                                </form>
+                            }
+                        </div>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+}
+
+<a class="btn btn-secondary" asp-controller="Fleets" asp-action="Details" asp-route-id="@fleet.Id">До автопарку</a>

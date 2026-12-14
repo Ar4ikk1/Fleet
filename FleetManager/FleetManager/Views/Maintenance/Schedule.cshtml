@@ -1,0 +1,35 @@
+﻿@model MaintenanceRecord
+@{
+    ViewData["Title"] = "Планування ТО";
+}
+
+<h1 class="h3 mb-3">Планування ТО</h1>
+
+<form asp-action="Schedule" method="post" class="card card-body" style="max-width: 560px;">
+    <input type="hidden" asp-for="VehicleId" />
+    <div asp-validation-summary="ModelOnly" class="text-danger mb-3" id="validation-summary"></div>
+
+    <div class="mb-3">
+        <label asp-for="ScheduledDate" class="form-label"></label>
+        <input asp-for="ScheduledDate" class="form-control" />
+        <span asp-validation-for="ScheduledDate" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Description" class="form-label"></label>
+        <textarea asp-for="Description" class="form-control" rows="3"></textarea>
+        <span asp-validation-for="Description" class="text-danger"></span>
+    </div>
+    <div class="mb-3">
+        <label asp-for="Cost" class="form-label"></label>
+        <input asp-for="Cost" type="number" step="0.01" class="form-control" />
+        <span asp-validation-for="Cost" class="text-danger"></span>
+    </div>
+    <div>
+        <button type="submit" class="btn btn-primary" id="btn-save">Запланувати</button>
+        <a class="btn btn-secondary" asp-action="Index" asp-route-vehicleId="@Model.VehicleId">Скасувати</a>
+    </div>
+</form>
+
+@section Scripts {
+    <partial name="_ValidationScriptsPartial" />
+}

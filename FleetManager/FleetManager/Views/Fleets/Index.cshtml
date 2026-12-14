@@ -1,0 +1,46 @@
+﻿@model List<Fleet>
+@{
+    ViewData["Title"] = "Автопарки";
+}
+
+<div class="d-flex justify-content-between align-items-center mb-3">
+    <h1 class="h3 mb-0">Автопарки</h1>
+    <a class="btn btn-primary" id="btn-create-fleet" asp-action="Create">Новий автопарк</a>
+</div>
+
+@if (Model.Count == 0)
+{
+    <div class="alert alert-info" id="empty-message">Автопарків ще немає. Створіть перший.</div>
+}
+else
+{
+    <table class="table table-striped bg-white align-middle" id="fleets-table">
+        <thead>
+        <tr>
+            <th>Назва</th>
+            <th>Місто</th>
+            <th>Максимум авто</th>
+            <th></th>
+        </tr>
+        </thead>
+        <tbody>
+        @foreach (var fleet in Model)
+        {
+            <tr>
+                <td>@fleet.Name</td>
+                <td>@fleet.City</td>
+                <td>@fleet.MaxVehicles</td>
+                <td class="text-end">
+                    <a class="btn btn-sm btn-outline-primary" asp-action="Details" asp-route-id="@fleet.Id">Деталі</a>
+                    <a class="btn btn-sm btn-outline-secondary" asp-controller="Vehicles" asp-action="Index" asp-route-fleetId="@fleet.Id">Авто</a>
+                    <a class="btn btn-sm btn-outline-secondary" asp-controller="Drivers" asp-action="Index" asp-route-fleetId="@fleet.Id">Водії</a>
+                    <a class="btn btn-sm btn-outline-secondary" asp-action="Edit" asp-route-id="@fleet.Id">Редагувати</a>
+                    <form asp-action="Delete" asp-route-id="@fleet.Id" method="post">
+                        <button type="submit" class="btn btn-sm btn-outline-danger btn-delete-fleet">Видалити</button>
+                    </form>
+                </td>
+            </tr>
+        }
+        </tbody>
+    </table>
+}

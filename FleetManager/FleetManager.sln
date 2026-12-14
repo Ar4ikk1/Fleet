@@ -1,0 +1,28 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FleetManager", "FleetManager\FleetManager.csproj", "{8C6BDD42-F0D9-4368-A3EA-59AA5AC6F964}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FleetManagerUnitTests", "FleetManagerUnitTests\FleetManagerUnitTests.csproj", "{CACB68BB-5AD1-48C3-8615-A76E44397DA4}"
+EndProject
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "FleetManagerUiTests", "FleetManagerUiTests\FleetManagerUiTests.csproj", "{B603D208-15C4-406D-9319-E987469DED1B}"
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{8C6BDD42-F0D9-4368-A3EA-59AA5AC6F964}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{8C6BDD42-F0D9-4368-A3EA-59AA5AC6F964}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{8C6BDD42-F0D9-4368-A3EA-59AA5AC6F964}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{8C6BDD42-F0D9-4368-A3EA-59AA5AC6F964}.Release|Any CPU.Build.0 = Release|Any CPU
+		{CACB68BB-5AD1-48C3-8615-A76E44397DA4}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{CACB68BB-5AD1-48C3-8615-A76E44397DA4}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{CACB68BB-5AD1-48C3-8615-A76E44397DA4}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{CACB68BB-5AD1-48C3-8615-A76E44397DA4}.Release|Any CPU.Build.0 = Release|Any CPU
+		{B603D208-15C4-406D-9319-E987469DED1B}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{B603D208-15C4-406D-9319-E987469DED1B}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{B603D208-15C4-406D-9319-E987469DED1B}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{B603D208-15C4-406D-9319-E987469DED1B}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+EndGlobal

@@ -1,0 +1,19 @@
+﻿@model Fleet
+
+<div asp-validation-summary="ModelOnly" class="text-danger mb-3" id="validation-summary"></div>
+
+<div class="mb-3">
+    <label asp-for="Name" class="form-label"></label>
+    <input asp-for="Name" class="form-control" />
+    <span asp-validation-for="Name" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="City" class="form-label"></label>
+    <input asp-for="City" class="form-control" />
+    <span asp-validation-for="City" class="text-danger"></span>
+</div>
+<div class="mb-3">
+    <label asp-for="MaxVehicles" class="form-label"></label>
+    <input asp-for="MaxVehicles" type="number" class="form-control" />
+    <span asp-validation-for="MaxVehicles" class="text-danger"></span>
+</div>
